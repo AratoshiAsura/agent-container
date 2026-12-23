@@ -1,0 +1,7 @@
+configs/*.local.json
+*.key
+*.wav
+workspace/
+CHECKLIST.md
+TASKS.md
+.gitattributes
