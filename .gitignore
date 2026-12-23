@@ -1,8 +1,32 @@
-configs/*.local.json
-*.key
-*.wav
 workspace/
 CHECKLIST.md
 TASKS.md
 .gitattributes
 SECURITY.md
+
+# локальные конфиги, не коммитим
+configs/*.local.json
+*.key
+*.env
+.env
+
+# рабочая папка агента
+workspace/
+
+# питон
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# модели, они большие
+models/
+*.safetensors
+*.gguf
+
+# голосовые сэмплы
+*.wav
+
+# ide
+.idea/
+.vscode/
