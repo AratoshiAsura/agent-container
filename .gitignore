@@ -5,7 +5,8 @@ TASKS.md
 SECURITY.md
 
 # локальные конфиги, не коммитим
-configs/*.local.json
+configs/*.local
+configs/*.json
 *.key
 *.env
 .env
