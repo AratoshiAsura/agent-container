@@ -1,1 +1,22 @@
-# Dockerfile.agent — пока пусто, будет по задачам
+# образ для код-агента
+FROM python:3.12-slim
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    git \
+    curl \
+    ca-certificates \
+    ripgrep \
+    && rm -rf /var/lib/apt/lists/*
+
+# пользователь agent, чтобы не быть root
+RUN useradd -m -u 1000 agent
+
+# lcode через pip
+RUN pip install --no-cache-dir lcode-cli
+
+# создаём workspace и делаем его владельцем agent
+RUN mkdir -p /workspace && chown -R agent:agent /workspace
+
+WORKDIR /workspace
+
+CMD ["sleep", "infinity"]

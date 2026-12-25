@@ -1,33 +1,36 @@
-workspace/
-CHECKLIST.md
-TASKS.md
-.gitattributes
-SECURITY.md
-
-# локальные конфиги, не коммитим
-configs/*.local
-configs/*.json
+# локальные конфиги и секреты
+configs/*.local.json
 *.key
 *.env
 .env
 
-# рабочая папка агента
+# рабочая директория агента
 workspace/
 
-# питон
+# python
 __pycache__/
 *.pyc
 .venv/
 venv/
 
-# модели, они большие
+# модели и веса
 models/
 *.safetensors
 *.gguf
 
-# голосовые сэмплы
+# голосовые сэмплы (они большие и персональные)
 *.wav
+*.mp3
+*.flac
 
-# ide
+# состояние lcode/openShell (локальное)
+.local/
+.openshell/
+
+# иде
 .idea/
 .vscode/
+
+# временные файлы
+*.log
+*.tmp

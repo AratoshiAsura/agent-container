@@ -1,5 +1,8 @@
 name: 3d-triposg
-description: "заглушка, заполним позже"
-conflicts: []
-requires: []
-resources: {}
+description: "TripoSG: изображение → 3D-меш (MIT)"
+conflicts: [3d-spellcast]
+requires: [llm]
+resources:
+  vram_mb: 7500
+  ram_mb: 8000
+  disk_gb: 15

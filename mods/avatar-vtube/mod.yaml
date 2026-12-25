@@ -1,5 +1,8 @@
 name: avatar-vtube
-description: "заглушка, заполним позже"
+description: "аватар VTube Studio / Live2D"
 conflicts: []
-requires: []
-resources: {}
+requires: [voice]
+resources:
+  vram_mb: 500
+  ram_mb: 1000
+  cpu_cores: 1

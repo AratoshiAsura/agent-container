@@ -1,0 +1,37 @@
+# git и редакторы
+.git
+.gitignore
+.idea/
+.vscode/
+
+# документация и таски
+README.md
+TASKS.md
+CHECKLIST.md
+SECURITY.md
+
+# рабочая директория и состояние
+workspace/
+.local/
+.openshell/
+
+# тесты и временные файлы
+tests/
+*.log
+*.tmp
+
+# модели и голосовые сэмплы (не нужны в образе)
+models/
+*.safetensors
+*.gguf
+*.wav
+*.mp3
+*.flac
+
+# секреты
+*.key
+*.env
+.env
+
+# локальные конфиги
+configs/*.local.json

@@ -1,5 +1,11 @@
-mods: {}
+mods:
+  llm: true
+  voice: true
+  video: false
+  3d-triposg: false
+  3d-spellcast: false
+  avatar-vtube: false
 features:
   web_search: true
 3d:
-  tool: triposg
+  tool: none

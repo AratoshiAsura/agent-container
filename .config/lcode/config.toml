@@ -1,0 +1,4 @@
+# lcode configuration — see `lcode config` or https://nasser1941.github.io/lcode/configuration/
+model = "qwen2.5:3b"
+ollama_host = "http://host.docker.internal:11434"
+sandbox = "off"

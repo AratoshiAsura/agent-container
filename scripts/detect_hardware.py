@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 # определяем что за железо и окружение
+import os
 import platform
 import shutil
 import subprocess
-import os
+
 
 def detect_os():
     system = platform.system()
@@ -23,33 +24,34 @@ def detect_os():
     return system.lower(), "unknown"
 
 
-def check_docker():
-    return shutil.which("docker") is not None
-
-
 def check_cpu():
-    # os.cpu_count() возвращает число логических ядер
+    # просто логические ядра, нам хватит
     return os.cpu_count() or 0
 
+
 def check_ram():
-    # на linux читаем /proc/meminfo, на windows это не сработает
+    # на линуксе читаем meminfo, на винде пока вернем None
     try:
         with open("/proc/meminfo") as f:
             for line in f:
                 if line.startswith("MemTotal:"):
-                    # в meminfo память в килобайтах
                     kb = int(line.split()[1])
                     return kb // 1024
     except FileNotFoundError:
         pass
     return None
 
+
+def check_docker():
+    return shutil.which("docker") is not None
+
+
 def check_nvidia_ctk():
     return shutil.which("nvidia-ctk") is not None
 
 
 def check_gpu():
-    # nvidia-smi нет
+    # без nvidia-smi смысла смотреть дальше нет
     if shutil.which("nvidia-smi") is None:
         return None
     try:
@@ -58,12 +60,10 @@ def check_gpu():
             text=True,
             stderr=subprocess.DEVNULL,
         )
-        # берем первую карту, нам больше и не надо
         line = out.strip().splitlines()[0]
         name, mem = [x.strip() for x in line.split(",")]
         return {"name": name, "vram_mb": int(mem.split()[0])}
     except Exception:
-        # если nvidia-smi есть, но что-то пошло не так, просто вернем None
         return None
 
 

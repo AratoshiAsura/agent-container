@@ -1,5 +1,8 @@
 name: video
-description: "заглушка, заполним позже"
+description: "генерация видео (ComfyUI)"
 conflicts: []
-requires: []
-resources: {}
+requires: [llm]
+resources:
+  vram_mb: 6000
+  ram_mb: 8000
+  cpu_cores: 4

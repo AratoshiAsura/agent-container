@@ -1,5 +1,8 @@
 name: 3d-spellcast
-description: "заглушка, заполним позже"
-conflicts: []
-requires: []
-resources: {}
+description: "Spellcast3D: полный 3D-конвейер (AGPL-3.0)"
+conflicts: [3d-triposg]
+requires: [llm]
+resources:
+  vram_mb: 6000
+  ram_mb: 16000
+  disk_gb: 103

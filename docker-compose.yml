@@ -1,2 +1,104 @@
-# сервисы добавлю когда будут dockerfile'ы
-services: {}
+services:
+  agent:
+    build:
+      context: .
+      dockerfile: dockerfiles/Dockerfile.agent
+    image: agent-container:agent
+    container_name: agent
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    user: "1000:1000"
+    environment:
+      - HOME=/home/agent
+      - OLLAMA_HOST=host.docker.internal:11434
+      - OLLAMA_API_KEY=${OLLAMA_API_KEY}
+    volumes:
+      - ./mods/voice:/voice
+      - ./workspace:/workspace
+      - ~/.config/lcode:/home/agent/.config/lcode
+      - ~/.local/state/lcode:/home/agent/.local/state/lcode
+    working_dir: /workspace
+    deploy:
+      resources:
+        limits:
+          cpus: "4"
+          memory: 4G
+    networks:
+      - internal
+    read_only: true
+    tmpfs:
+      - /tmp
+      - /run
+    cap_drop:
+      - ALL
+
+  # --- модификации (заглушки, запускаются только через profiles) ---
+
+  voice:
+    profiles: ["voice"]
+    build:
+      context: .
+      dockerfile: dockerfiles/Dockerfile.voice
+    image: agent-container:voice
+    container_name: voice
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    environment:
+      - OLLAMA_HOST=host.docker.internal:11434
+    networks:
+      - internal
+
+  video:
+    profiles: ["video"]
+    build:
+      context: .
+      dockerfile: dockerfiles/Dockerfile.video
+    image: agent-container:video
+    container_name: video
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    networks:
+      - internal
+
+  mod-3d-triposg:
+    profiles: ["3d-triposg"]
+    build:
+      context: .
+      dockerfile: dockerfiles/Dockerfile.3d
+    image: agent-container:3d-triposg
+    container_name: 3d-triposg
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    networks:
+      - internal
+
+  mod-3d-spellcast:
+    profiles: ["3d-spellcast"]
+    build:
+      context: .
+      dockerfile: dockerfiles/Dockerfile.3d
+    image: agent-container:3d-spellcast
+    container_name: 3d-spellcast
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    networks:
+      - internal
+
+  avatar-vtube:
+    profiles: ["avatar-vtube"]
+    build:
+      context: .
+      dockerfile: dockerfiles/Dockerfile.voice
+    image: agent-container:avatar-vtube
+    container_name: avatar-vtube
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    networks:
+      - internal
+
+volumes:
+  lcode_state:
+
+networks:
+  internal:
+    driver: bridge

@@ -1,0 +1,44 @@
+version: 1
+
+filesystem_policy:
+  include_workdir: true
+  read_only:
+    - /usr
+    - /lib
+    - /etc
+    - /proc
+  read_write:
+    - /workspace
+    - /tmp
+
+landlock:
+  compatibility: best_effort
+
+process:
+  run_as_user: "1000"
+  run_as_group: "1000"
+
+network_policies:
+  ollama:
+    name: ollama-local
+    endpoints:
+      - host: 192.168.0.48
+        port: 11434
+    binaries:
+      - path: /usr/local/bin/lcode
+      - path: /usr/local/bin/python3
+      - path: /usr/local/bin/python3.12
+      - path: /usr/bin/curl
+
+  web_search:
+    name: ollama-web-search
+    endpoints:
+      - host: ollama.com
+        port: 443
+        protocol: rest
+        enforcement: enforce
+        access: read-only
+    binaries:
+      - path: /usr/local/bin/lcode
+      - path: /usr/local/bin/python3
+      - path: /usr/local/bin/python3.12

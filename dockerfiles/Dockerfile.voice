@@ -1,1 +1,31 @@
-# Dockerfile.voice — пока пусто, будет по задачам
+# голосовой слой: faster-whisper (STT) + Qwen3-TTS-streaming (TTS)
+FROM python:3.12-slim
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    git \
+    curl \
+    ca-certificates \
+    ffmpeg \
+    sox \
+    libsox-fmt-all \
+    && rm -rf /var/lib/apt/lists/*
+
+RUN useradd -m -u 1000 agent
+
+WORKDIR /voice
+
+# STT: faster-whisper
+RUN pip install --no-cache-dir faster-whisper
+
+# TTS: Qwen3-TTS-streaming (форк с реальным стримингом)
+# ставим из git, т.к. в PyPI может не быть
+RUN git clone https://github.com/dffdeeq/Qwen3-TTS-streaming.git /opt/qwen3-tts \
+    && cd /opt/qwen3-tts \
+    && pip install --no-cache-dir -e .
+
+# аудио-зависимости
+RUN pip install --no-cache-dir sounddevice soundfile numpy
+
+COPY mods/voice/ /voice/
+
+CMD ["sleep", "infinity"]

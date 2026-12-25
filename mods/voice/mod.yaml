@@ -1,5 +1,9 @@
 name: voice
-description: "заглушка, заполним позже"
+description: "голосовой слой: faster-whisper (STT) + Qwen3-TTS-streaming (TTS)"
 conflicts: []
-requires: []
-resources: {}
+requires: [llm]
+resources:
+  vram_mb: 2000
+  ram_mb: 3000
+  cpu_cores: 2
+  disk_gb: 8
