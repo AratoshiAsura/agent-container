@@ -2,7 +2,9 @@
 # оркестрация: STT -> LLM -> TTS
 import requests
 
-OLLAMA_URL = "http://192.168.0.48:11434/v1/chat/completions"
+
+# адрес ollama на хосте (в контейнере используем IP, не host.docker.internal)
+OLLAMA_URL = "http://host.docker.internal:11434/v1/chat/completions"
 
 
 def ask_llm(text, system_prompt, model="qwen2.5:3b"):
@@ -15,7 +17,7 @@ def ask_llm(text, system_prompt, model="qwen2.5:3b"):
                 {"role": "user", "content": text},
             ],
         },
-        timeout=60,
+        timeout=120,
     )
     r.raise_for_status()
     return r.json()["choices"][0]["message"]["content"]

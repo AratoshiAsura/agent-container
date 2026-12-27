@@ -13,7 +13,6 @@ services:
       - OLLAMA_HOST=host.docker.internal:11434
       - OLLAMA_API_KEY=${OLLAMA_API_KEY}
     volumes:
-      - ./mods/voice:/voice
       - ./workspace:/workspace
       - ~/.config/lcode:/home/agent/.config/lcode
       - ~/.local/state/lcode:/home/agent/.local/state/lcode
@@ -32,8 +31,6 @@ services:
     cap_drop:
       - ALL
 
-  # --- модификации (заглушки, запускаются только через profiles) ---
-
   voice:
     profiles: ["voice"]
     build:
@@ -43,8 +40,15 @@ services:
     container_name: voice
     extra_hosts:
       - "host.docker.internal:host-gateway"
+    user: "1000:1000"
     environment:
       - OLLAMA_HOST=host.docker.internal:11434
+      - PULSE_SERVER=unix:/run/user/1000/pulse/native
+    volumes:
+      - ./workspace:/workspace
+      - /run/user/1000/pulse:/run/user/1000/pulse
+    devices:
+      - /dev/snd:/dev/snd
     networks:
       - internal
 

@@ -14,8 +14,8 @@ RUN useradd -m -u 1000 agent
 
 WORKDIR /voice
 
-# STT: faster-whisper
-RUN pip install --no-cache-dir faster-whisper
+# STT: faster-whisper + откат PyAV до 18 (иначе ломается decode_audio)
+RUN pip install --no-cache-dir faster-whisper "av<19"
 
 # TTS: Qwen3-TTS-streaming (форк с реальным стримингом)
 # ставим из git, т.к. в PyPI может не быть
