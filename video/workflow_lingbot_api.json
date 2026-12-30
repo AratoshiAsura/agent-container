@@ -1,0 +1,250 @@
+{
+  "1": {
+    "inputs": {
+      "UNKNOWN": "LingBot_1.3b_DiT.safetensors",
+      "UNKNOWN_1": "LingBot_vae.safetensors",
+      "UNKNOWN_2": "cuda",
+      "UNKNOWN_3": "bf16"
+    },
+    "_meta": {
+      "title": ""
+    }
+  },
+  "2": {
+    "inputs": {
+      "UNKNOWN": 480,
+      "UNKNOWN_1": 480,
+      "UNKNOWN_2": 21,
+      "UNKNOWN_3": 20,
+      "UNKNOWN_4": 3,
+      "UNKNOWN_5": 3,
+      "UNKNOWN_6": 592466700376590,
+      "UNKNOWN_7": "fixed",
+      "UNKNOWN_8": "yes (low VRAM)",
+      "UNKNOWN_9": "off (stable colors, needs ~6GB free at decode)",
+      "lingbot_model": [
+        "1",
+        0
+      ],
+      "embeds": [
+        "32:30",
+        0
+      ],
+      "width": [
+        "22",
+        0
+      ],
+      "height": [
+        "23",
+        0
+      ]
+    },
+    "_meta": {
+      "title": ""
+    }
+  },
+  "3": {
+    "inputs": {
+      "UNKNOWN": "LingBot_text-encoder.safetensors",
+      "UNKNOWN_1": "{\n  \"comprehensive_description\": {\n    \"scene_content_description\": \"A tuxedo cat sits on a wooden ledge in a dim alley, with a red lantern glowing warmly behind it.\",\n    \"camera_movement_description\": \"The camera slowly dollies past the cat and down the alley.\"\n  },\n  \"prominent_elements\": [\n    {\n      \"name\": \"tuxedo cat\",\n      \"description\": \"A feline with a black and white tuxedo coat resting on a wooden ledge.\",\n      \"actions\": [\n        {\n          \"timestamp\": \"[0.0s - 5.0s]\",\n          \"action\": \"Sits still on the ledge.\"\n        }\n      ],\n      \"location\": \"Center\",\n      \"relative_size\": \"medium\",\n      \"shape_and_color\": \"Feline shape with black fur and white patches on the chest and paws.\",\n      \"texture\": \"Soft, sleek fur.\",\n      \"appearance_details\": \"Contrasting black and white markings.\",\n      \"relationship\": \"The primary subject sitting in front of the lantern.\",\n      \"orientation\": \"Facing forward.\",\n      \"pose\": \"Sitting.\",\n      \"expression\": \"Neutral.\",\n      \"clothing\": \"\",\n      \"gender\": \"\",\n      \"skin_tone_and_texture\": \"\",\n      \"number_of_objects\": \"1\"\n    },\n    {\n      \"name\": \"dim alley\",\n      \"description\": \"A dark, atmospheric alleyway featuring a wooden ledge and a brightly glowing red lantern.\",\n      \"actions\": [\n        {\n          \"timestamp\": \"[0.0s - 5.0s]\",\n          \"action\": \"\"\n        }\n      ],\n      \"location\": \"Background and foreground\",\n      \"relative_size\": \"dominant\",\n      \"shape_and_color\": \"Dark, shadowed surroundings with a bright red light source.\",\n      \"texture\": \"Weathered wood on the ledge and rough alley walls.\",\n      \"appearance_details\": \"Dimly lit with strong contrast and a red ambient glow.\",\n      \"relationship\": \"Surrounds the cat and provides atmospheric backlighting.\",\n      \"orientation\": \"Deep linear perspective down the alley.\",\n      \"pose\": \"\",\n      \"expression\": \"\",\n      \"clothing\": \"\",\n      \"gender\": \"\",\n      \"skin_tone_and_texture\": \"\",\n      \"number_of_objects\": \"1\"\n    }\n  ],\n  \"camera_info\": {\n    \"color\": \"Natural\",\n    \"frame_size\": \"Medium\",\n    \"shot_type_angle\": \"Eye level\",\n    \"lens_size\": \"Medium\",\n    \"composition\": \"Balanced\",\n    \"lighting\": \"Soft light\",\n    \"lighting_type\": \"Daylight\"\n  }\n}",
+      "UNKNOWN_2": "",
+      "UNKNOWN_3": "no (free after encode)",
+      "UNKNOWN_4": 832,
+      "UNKNOWN_5": 480,
+      "prompt": [
+        "34",
+        0
+      ],
+      "i2v_width": [
+        "22",
+        0
+      ],
+      "i2v_height": [
+        "23",
+        0
+      ]
+    },
+    "_meta": {
+      "title": ""
+    }
+  },
+  "4": {
+    "inputs": {
+      "fps": 24,
+      "bit_depth": 8,
+      "color_space": "sRGB",
+      "chroma_subsampling": "auto",
+      "codec": "none",
+      "images": [
+        "35",
+        0
+      ]
+    },
+    "class_type": "CreateVideo",
+    "_meta": {
+      "title": "Create Video",
+      "cnr_id": "comfy-core",
+      "ver": "0.26.0"
+    }
+  },
+  "19": {
+    "inputs": {
+      "filename_prefix": "LINGBOT/TEST_",
+      "format": "mp4",
+      "format.codec": "h264",
+      "format.codec.encoding": "auto",
+      "codec": "auto",
+      "video": [
+        "31:28",
+        0
+      ]
+    },
+    "class_type": "SaveVideo",
+    "_meta": {
+      "title": "Save Video",
+      "cnr_id": "comfy-core",
+      "ver": "0.26.0"
+    }
+  },
+  "22": {
+    "inputs": {
+      "value": 832
+    },
+    "class_type": "PrimitiveInt",
+    "_meta": {
+      "title": "WIDTH",
+      "cnr_id": "comfy-core",
+      "ver": "0.26.0"
+    }
+  },
+  "23": {
+    "inputs": {
+      "value": 480
+    },
+    "class_type": "PrimitiveInt",
+    "_meta": {
+      "title": "HEIGHT",
+      "cnr_id": "comfy-core",
+      "ver": "0.26.0"
+    }
+  },
+  "34": {
+    "inputs": {
+      "UNKNOWN": "{\"comprehensive_description\":{\"scene_content_description\":\"A tuxedo cat sits on a wooden ledge in a dim alley, red lantern glowing behind it. The camera slowly dollies past the cat and down the alley.\",\"camera_movement_description\":\"The camera slowly dollies past the cat and down the alley.\"},\"prominent_elements\":[{\"name\":\"subject\",\"description\":\"Daylight\",\"actions\":[{\"timestamp\":\"[0.0s - 5.0s]\",\"action\":\"Natural\"}],\"location\":\"Center\",\"relative_size\":\"medium\",\"shape_and_color\":\"\",\"texture\":\"\",\"appearance_details\":\"\",\"relationship\":\"The primary subject of the scene.\",\"orientation\":\"\",\"pose\":\"\",\"expression\":\"\",\"clothing\":\"\",\"gender\":\"\",\"skin_tone_and_texture\":\"\",\"number_of_objects\":\"1\"},{\"name\":\"environment\",\"description\":\"Medium\",\"actions\":[{\"timestamp\":\"[0.0s - 5.0s]\",\"action\":\"\"}],\"location\":\"Background and foreground\",\"relative_size\":\"dominant\",\"shape_and_color\":\"\",\"texture\":\"\",\"appearance_details\":\"\",\"relationship\":\"Surrounds the primary subject.\",\"orientation\":\"\",\"pose\":\"\",\"expression\":\"\",\"clothing\":\"\",\"gender\":\"\",\"skin_tone_and_texture\":\"\",\"number_of_objects\":\"1\"}],\"camera_info\":{\"color\":\"Natural\",\"frame_size\":\"Medium\",\"shot_type_angle\":\"Eye level\",\"lens_size\":\"Medium\",\"composition\":\"Center\",\"lighting\":\"Soft light\",\"lighting_type\":\"Sunny\"}}",
+      "UNKNOWN_1": "null",
+      "text": [
+        "38",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "",
+      "cnr_id": "kikotools",
+      "ver": "c7f24a32622c40e60fbd5038706fae1b0357ed8b"
+    }
+  },
+  "35": {
+    "inputs": {
+      "multiplier": 2,
+      "interp_model": [
+        "36",
+        0
+      ],
+      "images": [
+        "2",
+        0
+      ]
+    },
+    "class_type": "FrameInterpolate",
+    "_meta": {
+      "title": "Run Frame Interpolation Model",
+      "cnr_id": "comfy-core",
+      "ver": "0.26.0"
+    }
+  },
+  "36": {
+    "inputs": {
+      "model_name": "film_net_fp16.safetensors"
+    },
+    "class_type": "FrameInterpolationModelLoader",
+    "_meta": {
+      "title": "Load Frame Interpolation Model",
+      "cnr_id": "comfy-core",
+      "ver": "0.26.0"
+    }
+  },
+  "38": {
+    "inputs": {
+      "UNKNOWN": "A tuxedo cat sits on a wooden ledge in a dim alley, red lantern glowing behind it. The camera slowly dollies past the cat and down the alley.",
+      "UNKNOWN_1": "The camera slowly dollies past the cat and down the alley.",
+      "UNKNOWN_2": "",
+      "UNKNOWN_3": "Daylight",
+      "UNKNOWN_4": "Natural",
+      "UNKNOWN_5": "",
+      "UNKNOWN_6": "Medium",
+      "UNKNOWN_7": 5,
+      "UNKNOWN_8": "Sunny",
+      "UNKNOWN_9": "Soft light",
+      "UNKNOWN_10": "Natural",
+      "UNKNOWN_11": "Medium",
+      "UNKNOWN_12": "Eye level",
+      "UNKNOWN_13": "Medium",
+      "UNKNOWN_14": "Center"
+    },
+    "_meta": {
+      "title": ""
+    }
+  },
+  "32:29": {
+    "inputs": {
+      "anything": [
+        "3",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "",
+      "cnr_id": "comfyui-easy-use",
+      "ver": "625efbfa2fc20c31797dfffcbb41a26b6d91ab7b"
+    }
+  },
+  "32:30": {
+    "inputs": {
+      "anything": [
+        "32:29",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "",
+      "cnr_id": "comfyui-easy-use",
+      "ver": "625efbfa2fc20c31797dfffcbb41a26b6d91ab7b"
+    }
+  },
+  "31:27": {
+    "inputs": {
+      "anything": [
+        "4",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "",
+      "cnr_id": "comfyui-easy-use",
+      "ver": "625efbfa2fc20c31797dfffcbb41a26b6d91ab7b"
+    }
+  },
+  "31:28": {
+    "inputs": {
+      "anything": [
+        "31:27",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "",
+      "cnr_id": "comfyui-easy-use",
+      "ver": "625efbfa2fc20c31797dfffcbb41a26b6d91ab7b"
+    }
+  }
+}

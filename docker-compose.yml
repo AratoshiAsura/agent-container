@@ -52,15 +52,58 @@ services:
     networks:
       - internal
 
-  video:
-    profiles: ["video"]
+  # NVIDIA (десктоп)
+  video-nvidia:
+    profiles: ["video-nvidia"]
     build:
       context: .
       dockerfile: dockerfiles/Dockerfile.video
-    image: agent-container:video
+      args:
+        BACKEND: cu130
+    image: agent-container:video-nvidia
     container_name: video
     extra_hosts:
       - "host.docker.internal:host-gateway"
+    environment:
+      - VIDEO_DEVICE=${VIDEO_DEVICE:-cuda}     
+    ports:
+      - "8188:8188"
+    volumes:
+      - ./workspace:/workspace
+      - ./mods/video/models:/app/models
+      - ./video:/workspace/video
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+    networks:
+      - internal
+
+  # AMD (ноут)
+  video-amd:
+    profiles: ["video-amd"]
+    build:
+      context: .
+      dockerfile: dockerfiles/Dockerfile.video
+      args:
+        BACKEND: rocm7.2
+    image: agent-container:video-amd
+    container_name: video
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    environment:
+      - VIDEO_DEVICE=${VIDEO_DEVICE:-cpu}
+      - TORCH_ROCM_AOTRITON_ENABLE_EXPERIMENTAL=0
+    ports:
+      - "8188:8188"
+    volumes:
+      - ./workspace:/workspace
+      - ./mods/video/models:/app/models
+      - ./video:/workspace/video
+    command: ["python3", "main.py", "--listen", "0.0.0.0", "--port", "8188", "--cpu"]
     networks:
       - internal
 

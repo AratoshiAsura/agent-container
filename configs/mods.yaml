@@ -9,3 +9,5 @@ features:
   web_search: true
 3d:
   tool: none
+video:
+  device: cpu

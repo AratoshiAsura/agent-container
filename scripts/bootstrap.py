@@ -40,8 +40,16 @@ def ask_yes_no(prompt, default=False):
     answer = input(f"{prompt} {suffix}: ").strip().lower()
     if not answer:
         return default
+    if answer in ("n", "no", "н", "нет"):
+        return False
     return answer in ("y", "yes", "д", "да")
 
+def recommend_video_device(hw):
+    # рекомендация device для видео по железу
+    gpu = hw.get("gpu")
+    if gpu and gpu.get("vendor") == "nvidia":
+        return "cuda"
+    return "cpu"
 
 def interactive_setup(cfg):
     print("\n--- настройка модификаций ---")
@@ -70,11 +78,26 @@ def interactive_setup(cfg):
     cfg.setdefault("3d", {})["tool"] = tool
 
     # остальные модификации
+    # остальные модификации
     for name in list_mod_names():
         if name.startswith("3d-"):
             continue  # уже обработали
         current = cfg.get("mods", {}).get(name, False)
         cfg.setdefault("mods", {})[name] = ask_yes_no(f"включить {name}?", default=current)
+
+    # если video включён — спросить device (cuda/cpu)
+    if cfg.get("mods", {}).get("video"):
+        rec = recommend_video_device(get_hardware_info())
+        print(f"\nвидео: рекомендую device={rec}")
+        choice = input("device (cuda/cpu) [Enter — рекомендация]: ").strip().lower() or rec
+        if choice not in ("cuda", "cpu"):
+            choice = rec
+        cfg.setdefault("video", {})["device"] = choice
+        if choice == "cpu":
+            print("внимание: видео на cpu — очень медленно, возможен таймаут")
+
+    if not cfg.get("mods", {}).get("video"):
+        cfg.pop("video", None)
 
     return cfg
 
@@ -101,6 +124,13 @@ def non_interactive_setup(cfg, args):
             if name.startswith("3d-"):
                 continue
             cfg.setdefault("mods", {})[name] = name in selected
+    if args.video_device:
+        cfg.setdefault("video", {})["device"] = args.video_device
+    elif cfg.get("mods", {}).get("video"):
+        cfg.setdefault("video", {})["device"] = recommend_video_device(get_hardware_info())    
+
+    if not cfg.get("mods", {}).get("video"):
+        cfg.pop("video", None)
 
     return cfg
 
@@ -113,30 +143,37 @@ def main():
     parser.add_argument("--mods", type=str, default=None, help="список через запятую: voice,video")
     parser.add_argument("--3d", dest="tool_3d", choices=["triposg", "spellcast3d", "none"], default=None)
     parser.add_argument("--up", action="store_true", help="запустить стек после настройки")
+    parser.add_argument("--video-device", dest="video_device", choices=["cuda", "cpu"], default=None)
     args = parser.parse_args()
 
     info = get_hardware_info()
     print(f"OS: {info['os']} ({info['distro']})")
+    print(f"CPU: {info['cpu']}")
     print(f"CPU cores: {info['cpu_cores']}")
     if info["ram_mb"]:
         print(f"RAM: {info['ram_mb']} MB")
     else:
-        print("RAM: не определилось")
+        print("RAM: n/a")
 
     if not info["docker"]:
         print("docker не найден, поставь docker и повтори")
         return 1
     print("docker: ok")
 
-    if not info["nvidia_ctk"]:
+    if info["nvidia_ctk"]:
+        print("nvidia-container-toolkit: ok")
+    elif info["gpu"] and info["gpu"]["vendor"] == "nvidia":
         print("nvidia-container-toolkit не найден, gpu в контейнерах не будет")
     else:
-        print("nvidia-container-toolkit: ok")
+        print("nvidia-container-toolkit: n/a (нет nvidia)")
 
-    if info["gpu"] is None:
-        print("gpu не найден или драйвер не установлен")
+    gpu = info["gpu"]
+    if gpu is None:
+        print("GPU: не найден (только CPU)")
+    elif gpu["vram_mb"] is None:
+        print(f"GPU: {gpu['name']} ({gpu['vendor']}), VRAM: n/a")
     else:
-        print(f"GPU: {info['gpu']['name']}, VRAM: {info['gpu']['vram_mb']} MB")
+        print(f"GPU: {gpu['name']} ({gpu['vendor']}), VRAM: {gpu['vram_mb']} MB")
 
     cfg = load_config()
 

@@ -1,4 +1,26 @@
-# заглушка
-FROM python:3.12-slim
-RUN echo "video: не реализовано"
-CMD ["sleep", "infinity"]
+# видео-слой: ComfyUI + LingBot 1.3B
+# базовый образ выбирается через ARG: cu130 (NVIDIA) или rocm7.2 (AMD)
+ARG BACKEND=cu130
+FROM ghcr.io/oxc/comfyui:latest-${BACKEND}
+
+# переключаемся на root, чтобы поставить libatomic (образ стартует не от root)
+USER root
+
+# libatomic нужен для torch/ROCm, в минимальных образах его нет
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    libatomic1 \
+    libquadmath0 \
+    && rm -rf /var/lib/apt/lists/*
+
+# ноды LingBot
+RUN git clone https://github.com/RealRebelAI/ComfyUI_Rebels_LingBot.git /tmp/lingbot \
+    && mkdir -p /app/custom_nodes/ComfyUI_Rebels_LingBot \
+    && cp -r /tmp/lingbot/ComfyUI_Rebels_LingBot/* /app/custom_nodes/ComfyUI_Rebels_LingBot/ \
+    && cp /tmp/lingbot/*.json /app/custom_nodes/ComfyUI_Rebels_LingBot/ 2>/dev/null || true \
+    && rm -rf /tmp/lingbot \
+    && pip install --no-cache-dir -U diffusers transformers accelerate safetensors einops
+
+# папки под модели (пробрасываются volume'ом)
+RUN mkdir -p /app/models/diffusion_models /app/models/vae /app/models/text_encoders
+
+COPY video/ /workspace/video/
