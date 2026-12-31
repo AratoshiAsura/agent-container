@@ -1,8 +1,9 @@
 name: 3d-spellcast
-description: "Spellcast3D: полный 3D-конвейер (AGPL-3.0)"
+description: "Spellcast3D: полный 3D-конвейер (AGPL-3.0, ~103GB диска)"
 conflicts: [3d-triposg]
 requires: [llm]
 resources:
   vram_mb: 6000
   ram_mb: 16000
+  cpu_cores: 4
   disk_gb: 103

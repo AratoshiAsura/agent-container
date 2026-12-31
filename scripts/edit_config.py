@@ -38,8 +38,21 @@ def edit_mods(cfg):
         n = names[idx]
         mods[n] = not mods.get(n, False)
         print(f"{n} = {mods[n]}")
+
         if n == "video" and not mods[n]:
             cfg.pop("video", None)
+
+        # конфликт 3d-модов: выключаем другой
+        if n == "3d-triposg" and mods[n]:
+            mods["3d-spellcast"] = False
+        elif n == "3d-spellcast" and mods[n]:
+            mods["3d-triposg"] = False
+
+        # синхронизация 3d.tool
+        if n == "3d-triposg":
+            cfg.setdefault("3d", {})["tool"] = "triposg" if mods[n] else "none"
+        elif n == "3d-spellcast":
+            cfg.setdefault("3d", {})["tool"] = "spellcast3d" if mods[n] else "none"
     return cfg
 
 

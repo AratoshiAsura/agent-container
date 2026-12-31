@@ -1,8 +1,9 @@
 name: 3d-triposg
-description: "TripoSG: изображение → 3D-меш (MIT)"
+description: "TripoSG: изображение → 3D-меш (MIT, >8GB VRAM)"
 conflicts: [3d-spellcast]
 requires: [llm]
 resources:
   vram_mb: 7500
   ram_mb: 8000
+  cpu_cores: 4
   disk_gb: 15

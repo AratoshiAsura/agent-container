@@ -112,10 +112,19 @@ services:
     build:
       context: .
       dockerfile: dockerfiles/Dockerfile.3d
+      args:
+        TOOL: triposg
     image: agent-container:3d-triposg
     container_name: 3d-triposg
     extra_hosts:
       - "host.docker.internal:host-gateway"
+    environment:
+      - TOOL=triposg
+    volumes:
+      - ./3d:/3d
+      - ./3d/TripoSG:/3d/triposg 
+      - ./workspace:/workspace
+      - ./configs:/workspace/configs
     networks:
       - internal
 
@@ -124,10 +133,16 @@ services:
     build:
       context: .
       dockerfile: dockerfiles/Dockerfile.3d
+      args:
+        TOOL: spellcast3d
     image: agent-container:3d-spellcast
     container_name: 3d-spellcast
     extra_hosts:
       - "host.docker.internal:host-gateway"
+    volumes:
+      - ./3d:/3d
+      - ./workspace:/workspace
+      - ./configs:/workspace/configs
     networks:
       - internal
 
