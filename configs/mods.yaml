@@ -9,5 +9,3 @@ features:
   web_search: true
 3d:
   tool: triposg
-video:
-  device: cpu

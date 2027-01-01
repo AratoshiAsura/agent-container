@@ -8,7 +8,7 @@ from pathlib import Path
 
 import requests
 
-COMFY_URL = "http://localhost:8188"
+COMFY_URL = "http://127.0.0.1:8188"
 WORKSPACE = Path("/workspace")
 
 

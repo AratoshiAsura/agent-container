@@ -65,7 +65,7 @@ services:
     extra_hosts:
       - "host.docker.internal:host-gateway"
     environment:
-      - VIDEO_DEVICE=${VIDEO_DEVICE:-cuda}     
+      - VIDEO_DEVICE=${VIDEO_DEVICE:-cuda}
     ports:
       - "8188:8188"
     volumes:
@@ -120,11 +120,18 @@ services:
       - "host.docker.internal:host-gateway"
     environment:
       - TOOL=triposg
+      - DEVICE=cuda
     volumes:
       - ./3d:/3d
-      - ./3d/TripoSG:/3d/triposg 
       - ./workspace:/workspace
       - ./configs:/workspace/configs
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
     networks:
       - internal
 
